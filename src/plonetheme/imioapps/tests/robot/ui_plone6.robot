@@ -1,6 +1,5 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords. Same keyword names and arguments as ui_plone4.robot.
-...            Robot Framework 3.0 syntax: shared with the Plone 4.3 (Python 2) environment.
+Documentation  Plone 6 Classic UI keywords.
 ...            Asset keywords: selectors checked on Plone 6.1 (collective.contact.contactlist).
 ...            Theme keywords (below The edit link is not available): checked on Plone 6.2 Classic UI
 ...            with the Barceloneta Diazo theme (plonetheme.imioapps phase 7): the sticky header is
@@ -26,7 +25,6 @@ ${GLOBAL_MESSAGE}  div#messagesviewlet
 ${SEARCH_INPUT}  input#searchGadget
 ${SEARCH_BUTTON}  button.searchButton
 ${SEARCH_RESULTS}  div#search-results
-${LIVESEARCH}  ul.livesearch-results
 
 
 *** Keywords ***
@@ -72,7 +70,7 @@ The personal action is not available
     Page should not contain element  css=#personaltools-${action_id}
 
 The modal is open
-    [Documentation]  Overlay (Plone 4) or modal (Plone 6) showing a form
+    [Documentation]  Modal showing a form
     Wait until element is visible  ${MODAL} form
 
 Modal element
@@ -188,22 +186,3 @@ The colophon is visible
     [Arguments]  ${expected}=${True}
     Run keyword if  ${expected}  Element should be visible  css=${COLOPHON}
     ...  ELSE  Page should not contain element  css=${COLOPHON}
-
-Type in the search box
-    [Documentation]  Livesearch (results while typing)
-    [Arguments]  ${text}
-    Input text  css=${SEARCH_INPUT}  ${text}
-
-The livesearch shows
-    [Documentation]  Plone 6: the review state id is a class of the result item (not a span).
-    ...              Only used by the plone4-only scenario: not run on Plone 6.
-    [Arguments]  ${title}  ${state}
-    Wait until element is visible  css=${LIVESEARCH} li.${state}
-    Element should contain  css=${LIVESEARCH} li.${state}  ${title}
-
-The livesearch links to the advanced search
-    [Documentation]  Plone 6: no advanced search link with the terms in Plone's livesearch
-    ...              (plone4-only scenario: not run on Plone 6)
-    [Arguments]  ${terms}
-    Element attribute value should be  css=${LIVESEARCH} a.advanced-search  href
-    ...  ${PLONE_URL}/@@search?SearchableText=${terms}&path=/plone
