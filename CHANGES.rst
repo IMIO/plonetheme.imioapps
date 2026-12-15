@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.71 (unreleased)
+2.71 (2026-12-15)
 -----------------
 
 - URB-3780: Add icons for Article 65 and Misc Demand Environment
