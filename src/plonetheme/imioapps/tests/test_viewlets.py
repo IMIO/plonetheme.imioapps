@@ -99,11 +99,16 @@ class TestHelpViewlet(ViewletTestCase):
         self.assertEqual(normalize(viewlet.render()), "")
         api.portal.set_registry_record(HELP_URL_RECORD, "https://docs.imio.be/iadocs")
         viewlet.update()
-        self.assertEqual(
-            normalize(viewlet.render()),
-            '<a id="imioapp-help" title="Help" accesskey="H" href="https://docs.imio.be/iadocs"> '
-            '<img alt="" src="http://nohost/plone/help.png"/> </a>',
+        html = normalize(viewlet.render())
+        self.assertTrue(
+            html.startswith(
+                '<a id="imioapp-help" title="Help" accesskey="H" href="https://docs.imio.be/iadocs"> <svg '
+            ),
+            html,
         )
+        # icon of the icon resolver (Plone 4: help.png)
+        self.assertIn("bi-question-square-fill", html)
+        self.assertNotIn("<img", html)
 
 
 class TestMessageViewlet(ViewletTestCase):

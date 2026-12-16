@@ -14,6 +14,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Icons go through the icon resolver (`@@iconresolver`): help icon, button icons of `imioapps.css`;
+  removed the skin images that are no longer used.
+  [chris-adam]
 
 
 2.70 (2026-11-26)

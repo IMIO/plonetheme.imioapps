@@ -2,7 +2,7 @@
  * Converted from the Plone 4 imioapps.css.dtml (imioapps_properties values inlined):
  * the Sunburst chrome rules are dropped, see MIGRATION.md "Known issues".
  * Urls: the bundle is served at portal_url/++plone++plonetheme.imioapps/, so "../" is the portal root
- * (skin images of the imioapps_images layer, ++plone++bootstrap-icons, ++resource++...).
+ * (@@iconresolver/<icon name>, ++resource++...).
  */
 
 :root {
@@ -35,21 +35,6 @@ div.faceted-operator label {
 
 #faceted-top-column {
     padding-right: 27px;
-}
-
-div#faceted-form input.searchButton {
-    background-color: transparent;
-    background-image: url('../search_button_icon.png');
-    background-repeat: no-repeat;
-    background-position: left top;
-    border: 0 solid #496A93;
-    color: transparent;
-    font-size: 15px;
-    padding-left: 18px;
-    padding-right: 5px;
-    height: 20px;
-    width: 10px;
-    margin-right: 2px;
 }
 
 /* Header always visible: Barceloneta's header and navigation bar stick at the top,
@@ -86,6 +71,14 @@ body.imioapps-test-instance {
 
 #imioapp-help {
     margin: 0 0.5em;
+    color: var(--imioapps-nav-bg);
+}
+#imioapp-help svg {
+    width: 24px;
+    height: 24px;
+}
+body.imioapps-test-instance #imioapp-help {
+    color: white;
 }
 
 h1 {
@@ -174,8 +167,9 @@ input#form-buttons-cancel {
     border-radius: 5px;
     background-repeat: no-repeat;
     background-color: orange;
-    background-image: url('../exclamation.gif');
-    background-position: 4px 4px;
+    background-image: url('../@@iconresolver/exclamation-lg');
+    background-size: 16px;
+    background-position: 0 2px;
     border: 1px solid grey;
     padding-left: 12px;
     padding-right: 5px;
@@ -430,30 +424,30 @@ input::-moz-focus-outer {
     margin: 0 2px 0 0;
 }
 
-/* Plone 4 icons (gone in Plone 6) replaced by Plone 6 Bootstrap icons */
+/* icons of the Plone 6 icon resolver (plone.icon.* registry records) */
 input#delete-batch-action-but,
 .apButtonAction_delete {
-    background-image: url('../++plone++bootstrap-icons/trash.svg');
+    background-image: url('../@@iconresolver/trash');
 }
 input#download-annexes-batch-action-but,
 input#download-elements-annexes-batch-action-but,
 .apButtonAction_download {
-    background-image: url('../++plone++bootstrap-icons/download.svg');
+    background-image: url('../@@iconresolver/download');
 }
 .apButtonAction_cut {
-    background-image: url('../++plone++bootstrap-icons/scissors.svg');
+    background-image: url('../@@iconresolver/scissors');
 }
 .apButtonAction_copy {
-    background-image: url('../++plone++bootstrap-icons/clipboard-plus.svg');
+    background-image: url('../@@iconresolver/clipboard-plus');
 }
 .apButtonAction_paste {
-    background-image: url('../++plone++bootstrap-icons/clipboard.svg');
+    background-image: url('../@@iconresolver/clipboard');
 }
 .apButtonAction_rename {
-    background-image: url('../++plone++bootstrap-icons/arrow-left-right.svg');
+    background-image: url('../@@iconresolver/arrow-left-right');
 }
 .apButtonAction_edit {
-    background-image: url('../++plone++bootstrap-icons/pencil.svg');
+    background-image: url('../@@iconresolver/pencil');
 }
 input#delete-batch-action-but,
 input#download-annexes-batch-action-but,
@@ -493,12 +487,10 @@ input#download-elements-annexes-batch-action-but,
     display: table-column;
 }
 
-.apButtonAction_update_categorized_elements {
-    background-image: url('../++resource++collective.eeafaceted.z3ctable/refresh.gif');
-}
-
+.apButtonAction_update_categorized_elements,
 .apButtonAction_update_and_sort_categorized_elements {
-    background-image: url('../++resource++collective.eeafaceted.z3ctable/refresh.gif');
+    background-image: url('../@@iconresolver/arrow-repeat');
+    background-size: 16px;
 }
 
 div#batch-actions input#export-pdf-batch-action-but.batch-action-icon-but {
@@ -606,10 +598,10 @@ div.faceted-sections-buttons a::before {
     vertical-align: middle;
 }
 a.faceted-sections-buttons-more::before {
-    content: url('../++plone++bootstrap-icons/zoom-in.svg');
+    content: url('../@@iconresolver/zoom-in');
 }
 a.faceted-sections-buttons-less::before {
-    content: url('../++plone++bootstrap-icons/zoom-out.svg');
+    content: url('../@@iconresolver/zoom-out');
 }
 
 div#faceted-form {
@@ -918,7 +910,7 @@ span.template-link-before-link acronym {
 }
 
 span.template-link-title:after {
-    content: url('../++plone++bootstrap-icons/chevron-right.svg');
+    content: url('../@@iconresolver/chevron-right');
     margin-left: 3px;
     display: inline-block;
     vertical-align: bottom;
@@ -985,7 +977,7 @@ th.th_header_sessions_actions {
     background-size: 16px;
 }
 .apButtonAction_remove_item_from_esign_session {
-    background-image: url('../++resource++imio.esign/remove_from_item_esign_session.png');
+    background-image: url('../++resource++imio.esign/remove_item_from_esign_session.png');
     background-size: 16px;
 }
 /* esign sessions table, align number list number to top when link is on several lines */
@@ -1056,12 +1048,12 @@ div.collapsible:not([class*='active']) + div.collapsible-content {
 }
 
 .collapsible:before {
-    content: url('../++plone++bootstrap-icons/plus-square.svg');
+    content: url('../@@iconresolver/plus-square');
     vertical-align: middle;
     padding-right: 0.25em;
 }
 .collapsible.active:before {
-    content: url('../++plone++bootstrap-icons/dash-square.svg');
+    content: url('../@@iconresolver/dash-square');
 }
 
 /* collapsible-content */

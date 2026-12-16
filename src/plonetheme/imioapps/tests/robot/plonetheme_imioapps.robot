@@ -51,7 +51,7 @@ The header is red
 
 The help icon links to
     [Arguments]  ${url}
-    Element should be visible  css=a#imioapp-help img
+    Element should be visible  css=a#imioapp-help svg
     Element attribute value should be  css=a#imioapp-help  href  ${url}
 
 The help icon is not shown

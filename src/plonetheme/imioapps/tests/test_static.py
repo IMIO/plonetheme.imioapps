@@ -1,7 +1,10 @@
 """Stylesheets of browser/static, as served (++plone++plonetheme.imioapps/<name>)."""
 
+from plone.registry.interfaces import IRegistry
 from plonetheme.imioapps.testing import DMS_INTEGRATION
+from zope.component import getUtility
 
+import re
 import unittest
 
 
@@ -25,8 +28,23 @@ class StaticTestCase(unittest.TestCase):
 class TestImioappsCss(StaticTestCase):
     def test_imioapps_css(self):
         css = self.css("imioapps.css")
-        # images of the skin layers at the portal root (the bundle is served at portal_url/++plone++...)
-        self.assertIn("background-image: url('../search_button_icon.png');", css)
+        # icons of the icon resolver at the portal root (the bundle is served at portal_url/++plone++...)
+        self.assertIn(
+            "background-image: url('../@@iconresolver/exclamation-lg');", css
+        )
+        self.assertIn(
+            ".apButtonAction_update_categorized_elements, .apButtonAction_update_and_sort_categorized_elements "
+            "{ background-image: url('../@@iconresolver/arrow-repeat');",
+            css,
+        )
+        names = re.findall(r"@@iconresolver/([\w/-]+)", css)
+        self.assertIn("exclamation-lg", names)
+        registry = getUtility(IRegistry)
+        for name in names:
+            # an unknown name would silently give the Plone logo
+            self.assertIn("plone.icon." + name, registry, name)
+        self.assertNotIn("++plone++bootstrap-icons", css)
+        self.assertNotIn("searchButton", css)
         # F4 sticky header and navigation bar, F6 red header on the test instances
         self.assertIn("#content-header { position: sticky; top: 0; z-index: 50;", css)
         self.assertIn(
@@ -58,7 +76,9 @@ class TestImioappsCss(StaticTestCase):
             "span.state-title-refused, span.state-title-errored { color: orange; }", css
         )
         # F9 help icon
-        self.assertIn("#imioapp-help { margin: 0 0.5em; }", css)
+        self.assertIn(
+            "#imioapp-help { margin: 0 0.5em; color: var(--imioapps-nav-bg); }", css
+        )
 
 
 class TestDmsmailskinCss(StaticTestCase):

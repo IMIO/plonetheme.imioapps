@@ -22,14 +22,8 @@ class TestImages(unittest.TestCase):
 
     def test_images(self):
         portal = self.layer["portal"]
-        # used through portal_url/<name> by imio.esign, imio.annex, imio.actionspanel, collective.iconifiedcategory...
-        for name in (
-            "spinner_small.gif",
-            "spinner.gif",
-            "help.png",
-            "exclamation.gif",
-            "search_button_icon.png",
-        ):
+        # used through portal_url/<name> by imio.esign, collective.contact.plonegroup, Products.PloneMeeting
+        for name in ("spinner_small.gif", "spinner.gif"):
             self.assertEqual(
                 portal.restrictedTraverse(name)._readFile(0),
                 skin_file("imioapps_images/" + name),

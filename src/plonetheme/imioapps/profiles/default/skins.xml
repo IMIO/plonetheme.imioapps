@@ -5,7 +5,7 @@
     meta_type="Filesystem Directory View"
     directory="plonetheme.imioapps:skins/imioapps_images"/>
 
- <!-- images used by dependents as portal_url/spinner_small.gif, portal_url/help.png... -->
+ <!-- images used by dependents as portal_url/spinner_small.gif, portal_url/spinner.gif -->
  <skin-path name="Plone Default">
    <layer name="imioapps_images" insert-after="custom"/>
  </skin-path>
