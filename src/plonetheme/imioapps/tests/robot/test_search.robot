@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Search with an implicit wildcard (F12).
-...            Plone selectors are in ui_plone6.robot.
+...            Plone selectors are in ui_plone.robot.
 Resource  plonetheme_imioapps.robot
 Test Setup  Open test browser
 Test Teardown  Close all browsers

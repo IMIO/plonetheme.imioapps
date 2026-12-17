@@ -1,6 +1,6 @@
 *** Settings ***
-Documentation  plonetheme.imioapps keywords, built on the ui_plone6.robot keywords.
-Resource  ui_plone6.robot
+Documentation  plonetheme.imioapps keywords, built on the ui_plone.robot keywords.
+Resource  ui_plone.robot
 # Add global message, Set help url (plonetheme.imioapps.testing.RemoteKeywords)
 Library  Remote  ${PLONE_URL}/ImioappsRemote  WITH NAME  ImioappsRemote
 

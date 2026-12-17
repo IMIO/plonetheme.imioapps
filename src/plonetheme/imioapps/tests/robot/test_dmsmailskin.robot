@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  dmsmailskin, the skin of iA.Docs (F15 logo, F18). Layer DMS_ACCEPTANCE.
-...            Plone selectors are in ui_plone6.robot.
+...            Plone selectors are in ui_plone.robot.
 Resource  plonetheme_imioapps.robot
 Test Setup  Open test browser
 Test Teardown  Close all browsers

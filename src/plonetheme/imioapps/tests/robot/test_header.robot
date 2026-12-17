@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Fixed header (F4), sticky dashboard table header (F5), test instance highlight (F6).
-...            Plone selectors are in ui_plone6.robot.
+...            Plone selectors are in ui_plone.robot.
 Resource  plonetheme_imioapps.robot
 Test Setup  Open test browser
 Test Teardown  Close all browsers
