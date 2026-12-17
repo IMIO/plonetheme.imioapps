@@ -6,7 +6,7 @@ from zope.interface import implementer
 import os
 
 
-SKINS = os.path.join(os.path.dirname(__file__), "skins")
+PROFILES = os.path.join(os.path.dirname(__file__), "profiles")
 
 
 @implementer(INonInstallable)
@@ -16,8 +16,8 @@ class HiddenProfiles:
 
 
 def _set_image(record, skin, filename):
-    """Store skins/<skin>_images/<filename> in the empty site logo/favicon record."""
-    path = os.path.join(SKINS, f"{skin}_images", filename)
+    """Store profiles/<skin>/<filename> in the empty site logo/favicon record."""
+    path = os.path.join(PROFILES, skin, filename)
     if api.portal.get_registry_record(record) or not os.path.exists(path):
         return False
     with open(path, "rb") as f:
@@ -26,7 +26,7 @@ def _set_image(record, skin, filename):
 
 
 def set_logo_and_favicon(skin):
-    """Plone 6 takes the logo and favicon from the registry, not from skin layers."""
+    """Plone 6 takes the logo and favicon from the registry: a skin layer copy would shadow them."""
     _set_image("plone.site_logo", skin, "logo.png")
     if _set_image("plone.site_favicon", skin, "favicon.ico"):
         api.portal.set_registry_record(

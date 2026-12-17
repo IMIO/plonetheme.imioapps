@@ -24,8 +24,8 @@ import os
 import unittest
 
 
-SKINS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skins"
+PROFILES_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "profiles"
 )
 BUNDLE = "plone.bundles/plonetheme.imioapps"
 SKIN = "Plone Default"
@@ -45,8 +45,8 @@ PLONE_HIDDEN_FOOTER = (
 )  # Plone 6: footer portlets
 
 
-def skin_file(path):
-    with open(os.path.join(SKINS_DIR, path), "rb") as f:
+def profile_file(path):
+    with open(os.path.join(PROFILES_DIR, path), "rb") as f:
         return f.read()
 
 
@@ -68,8 +68,8 @@ class ProfileTestCase(unittest.TestCase):
         html = viewlet.render()
         return [part.split('"')[0] for part in html.split('data-bundle="')[1:]]
 
-    def assert_skin_profile(self, name, hidden, has_favicon=True):
-        """Profile <name> (1.0dev): <name>_images layer in Plone Default (after custom), <name>.css
+    def assert_skin_profile(self, name, hidden, has_favicon=True, has_images=True):
+        """Profile <name> (1.0dev): <name>_images layer (if any) in Plone Default (after custom), <name>.css
         rendered after imioapps.css, logo (and favicon) of the skin, hidden viewlets {manager: names}.
         """
         setup = self.portal.portal_setup
@@ -77,10 +77,14 @@ class ProfileTestCase(unittest.TestCase):
             setup.getLastVersionForProfile("plonetheme.imioapps:" + name), ("1", "0dev")
         )
         layer = name + "_images"
-        self.assertEqual(
-            self.skins[layer].getDirPath(), "plonetheme.imioapps:skins/" + layer
-        )
-        self.assertEqual(self.skin_path()[:2], ["custom", layer])
+        if has_images:
+            self.assertEqual(
+                self.skins[layer].getDirPath(), "plonetheme.imioapps:skins/" + layer
+            )
+            self.assertEqual(self.skin_path()[:2], ["custom", layer])
+        else:
+            self.assertNotIn(layer, self.skins.objectIds())
+            self.assertEqual(self.skin_path()[:2], ["custom", "imioapps_images"])
         self.assertIn("imioapps_images", self.skin_path())
         self.assertEqual(self.skins.getSkinSelections(), [SKIN])
         bundle = f"{BUNDLE}_{name}"
@@ -96,12 +100,12 @@ class ProfileTestCase(unittest.TestCase):
         )
         # post_handler: the skin logo and favicon in the (empty) site records
         logo = b64decode_file(api.portal.get_registry_record("plone.site_logo"))
-        self.assertEqual(logo, ("logo.png", skin_file(layer + "/logo.png")))
+        self.assertEqual(logo, ("logo.png", profile_file(name + "/logo.png")))
         favicon = api.portal.get_registry_record("plone.site_favicon")
         if has_favicon:
             self.assertEqual(
                 b64decode_file(favicon),
-                ("favicon.ico", skin_file(layer + "/favicon.ico")),
+                ("favicon.ico", profile_file(name + "/favicon.ico")),
             )
         else:
             self.assertIsNone(favicon)
@@ -180,6 +184,7 @@ class TestDmsmailskinProfile(ProfileTestCase):
                 ],
                 "plone.portalfooter": list(PLONE_HIDDEN_FOOTER) + ["plone.analytics"],
             },
+            has_images=False,
         )
         # the colophon and site actions footer portlets are removed
         manager = getUtility(IPortletManager, "plone.footerportlets")
@@ -221,6 +226,7 @@ class TestPstskinProfile(ProfileTestCase):
                 "plone.portalfooter": list(PLONE_HIDDEN_FOOTER)
                 + ["plone.footer", "plone.analytics"],
             },
+            has_images=False,
         )
 
 
@@ -253,13 +259,14 @@ class TestUninstallProfile(ProfileTestCase):
     def test_uninstall(self):
         setRoles(self.portal, TEST_USER_ID, ["Manager"])
         applyProfile(self.portal, "plonetheme.imioapps:dmsmailskin")
+        applyProfile(self.portal, "plonetheme.imioapps:plonemeetingskin")
         installer = get_installer(self.portal)
         installer.uninstall_product("plonetheme.imioapps")
         self.assertFalse(installer.is_product_installed("plonetheme.imioapps"))
         self.assertNotIn(IThemeSpecific, registered_layers())
         # image layers removed, no skin created (Plone 4 created an empty dmsmailskin skin)
         self.assertEqual(self.skins.getSkinSelections(), [SKIN])
-        for layer in ("imioapps_images", "dmsmailskin_images"):
+        for layer in ("imioapps_images", "plonemeetingskin_images"):
             self.assertNotIn(layer, self.skins.objectIds())
             self.assertNotIn(layer, self.skin_path())
         # registry records and bundles removed

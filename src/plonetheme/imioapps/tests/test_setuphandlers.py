@@ -11,13 +11,13 @@ import os
 import unittest
 
 
-SKINS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skins"
+PROFILES_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "profiles"
 )
 
 
-def skin_file(path):
-    with open(os.path.join(SKINS_DIR, path), "rb") as f:
+def profile_file(path):
+    with open(os.path.join(PROFILES_DIR, path), "rb") as f:
         return f.read()
 
 
@@ -43,15 +43,15 @@ class TestSetuphandlers(unittest.TestCase):
             value = api.portal.get_registry_record(name)
             return value and b64decode_file(value)
 
-        # empty site logo and favicon: the skin ones
+        # empty site logo and favicon: the ones of the skin profile
         set_logo_and_favicon("dmsmailskin")
         self.assertEqual(
             record("plone.site_logo"),
-            ("logo.png", skin_file("dmsmailskin_images/logo.png")),
+            ("logo.png", profile_file("dmsmailskin/logo.png")),
         )
         self.assertEqual(
             record("plone.site_favicon"),
-            ("favicon.ico", skin_file("dmsmailskin_images/favicon.ico")),
+            ("favicon.ico", profile_file("dmsmailskin/favicon.ico")),
         )
         self.assertEqual(
             api.portal.get_registry_record("plone.site_favicon_mimetype"),
@@ -61,11 +61,11 @@ class TestSetuphandlers(unittest.TestCase):
         set_logo_and_favicon("pstskin")
         self.assertEqual(
             record("plone.site_logo"),
-            ("logo.png", skin_file("dmsmailskin_images/logo.png")),
+            ("logo.png", profile_file("dmsmailskin/logo.png")),
         )
         self.assertEqual(
             record("plone.site_favicon"),
-            ("favicon.ico", skin_file("dmsmailskin_images/favicon.ico")),
+            ("favicon.ico", profile_file("dmsmailskin/favicon.ico")),
         )
         # urbanskin has no favicon
         registry = getUtility(IRegistry)
@@ -74,6 +74,6 @@ class TestSetuphandlers(unittest.TestCase):
         set_logo_and_favicon("urbanskin")
         self.assertEqual(
             record("plone.site_logo"),
-            ("logo.png", skin_file("urbanskin_images/logo.png")),
+            ("logo.png", profile_file("urbanskin/logo.png")),
         )
         self.assertIsNone(record("plone.site_favicon"))

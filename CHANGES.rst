@@ -17,6 +17,9 @@ Changelog
 - Icons go through the icon resolver (`@@iconresolver`): help icon, button icons of `imioapps.css`;
   removed the skin images that are no longer used.
   [chris-adam]
+- Overrides checked against Plone 6.2: the skin logos and favicons moved from the skin layers to their
+  profiles, so they no longer shadow the favicon set in the Site control panel.
+  [chris-adam]
 
 
 2.70 (2026-11-26)
