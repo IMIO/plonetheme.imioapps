@@ -124,7 +124,7 @@ class TestDefaultProfile(ProfileTestCase):
     def test_install(self):
         setup = self.portal.portal_setup
         self.assertEqual(
-            setup.getLastVersionForProfile("plonetheme.imioapps:default"), ("2500",)
+            setup.getLastVersionForProfile("plonetheme.imioapps:default"), ("3000",)
         )
         self.assertTrue(
             get_installer(self.portal).is_product_installed("plonetheme.imioapps")
