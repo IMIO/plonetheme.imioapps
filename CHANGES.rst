@@ -20,6 +20,9 @@ Changelog
 - Overrides checked against Plone 6.2: the skin logos and favicons moved from the skin layers to their
   profiles, so they no longer shadow the favicon set in the Site control panel.
   [chris-adam]
+- Completed the uninstall profile: viewlets hidden by the skin profiles shown again, footer portlets
+  removed by `dmsmailskin` restored, skin logo and favicon removed from the site records.
+  [chris-adam]
 
 
 2.70 (2026-11-26)

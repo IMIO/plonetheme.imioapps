@@ -258,15 +258,15 @@ class TestUninstallProfile(ProfileTestCase):
 
     def test_uninstall(self):
         setRoles(self.portal, TEST_USER_ID, ["Manager"])
-        applyProfile(self.portal, "plonetheme.imioapps:dmsmailskin")
-        applyProfile(self.portal, "plonetheme.imioapps:plonemeetingskin")
+        for skin in ("dmsmailskin", "plonemeetingskin", "pstskin", "urbanskin"):
+            applyProfile(self.portal, "plonetheme.imioapps:" + skin)
         installer = get_installer(self.portal)
         installer.uninstall_product("plonetheme.imioapps")
         self.assertFalse(installer.is_product_installed("plonetheme.imioapps"))
         self.assertNotIn(IThemeSpecific, registered_layers())
         # image layers removed, no skin created (Plone 4 created an empty dmsmailskin skin)
         self.assertEqual(self.skins.getSkinSelections(), [SKIN])
-        for layer in ("imioapps_images", "plonemeetingskin_images"):
+        for layer in ("imioapps_images", "plonemeetingskin_images", "urbanskin_images"):
             self.assertNotIn(layer, self.skins.objectIds())
             self.assertNotIn(layer, self.skin_path())
         # registry records and bundles removed
@@ -274,9 +274,18 @@ class TestUninstallProfile(ProfileTestCase):
         self.assertNotIn(HELP_URL_RECORD, registry)
         self.assertFalse([key for key in registry.records.keys() if "imioapps" in key])
         self.assertNotIn("plonetheme.imioapps", self.rendered_bundles(StylesView))
-        # message-viewlet shown again in the header, other hidden viewlets and the logo kept
-        self.assertEqual(
-            self.storage.getHidden("plone.portalheader", SKIN),
-            ("plone.app.i18n.locales.languageselector",),
-        )
-        self.assertTrue(api.portal.get_registry_record("plone.site_logo"))
+        # viewlets shown again, except the ones Plone hides
+        for manager in MANAGERS:
+            self.assertEqual(
+                sorted(self.storage.getHidden(manager, SKIN)),
+                sorted(PLONE_HIDDEN_FOOTER if manager == "plone.portalfooter" else ()),
+                manager,
+            )
+        # the footer portlets removed by dmsmailskin are back
+        manager = getUtility(IPortletManager, "plone.footerportlets")
+        mapping = getMultiAdapter((self.portal, manager), IPortletAssignmentMapping)
+        self.assertEqual(list(mapping.keys()), ["footer", "actions", "colophon"])
+        self.assertEqual(mapping["colophon"].template, "colophon")
+        # the skin logo and favicon are no longer the site ones
+        self.assertIsNone(api.portal.get_registry_record("plone.site_logo"))
+        self.assertIsNone(api.portal.get_registry_record("plone.site_favicon"))

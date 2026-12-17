@@ -1,9 +1,11 @@
 from plone import api
 from plone.base.interfaces import INonInstallable
 from plone.formwidget.namedfile.converter import b64decode_file
+from plone.formwidget.namedfile.converter import b64encode_file
 from plone.registry.interfaces import IRegistry
 from plonetheme.imioapps.setuphandlers import HiddenProfiles
 from plonetheme.imioapps.setuphandlers import set_logo_and_favicon
+from plonetheme.imioapps.setuphandlers import uninstall
 from plonetheme.imioapps.testing import INTEGRATION
 from zope.component import getUtility
 
@@ -77,3 +79,16 @@ class TestSetuphandlers(unittest.TestCase):
             ("logo.png", profile_file("urbanskin/logo.png")),
         )
         self.assertIsNone(record("plone.site_favicon"))
+
+    def test_uninstall(self):
+        set_logo_and_favicon("dmsmailskin")
+        uninstall(None)
+        self.assertIsNone(api.portal.get_registry_record("plone.site_logo"))
+        self.assertIsNone(api.portal.get_registry_record("plone.site_favicon"))
+        # an image set in the Site control panel is kept
+        favicon = b64encode_file("site.ico", b"site favicon")
+        api.portal.set_registry_record("plone.site_favicon", favicon)
+        set_logo_and_favicon("urbanskin")
+        uninstall(None)
+        self.assertIsNone(api.portal.get_registry_record("plone.site_logo"))
+        self.assertEqual(api.portal.get_registry_record("plone.site_favicon"), favicon)

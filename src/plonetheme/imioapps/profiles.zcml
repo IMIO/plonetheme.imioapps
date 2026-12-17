@@ -59,6 +59,7 @@
       description='Uninstallation profile for the "plonetheme.imioapps" Plone theme.'
       provides="Products.GenericSetup.interfaces.EXTENSION"
       for="plone.base.interfaces.IPloneSiteRoot"
+      post_handler=".setuphandlers.uninstall"
       />
 
   <utility

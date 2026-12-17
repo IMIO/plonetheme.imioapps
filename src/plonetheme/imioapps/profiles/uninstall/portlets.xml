@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<portlets>
+  <!-- Plone's site actions and colophon footer portlets, removed by the dmsmailskin profile -->
+  <assignment category="context" key="/" manager="plone.footerportlets"
+              name="actions" type="portlets.Actions">
+    <property name="ptitle">site_actions</property>
+    <property name="show_title">False</property>
+    <property name="category">site_actions</property>
+    <property name="show_icons">False</property>
+  </assignment>
+  <assignment category="context" key="/" manager="plone.footerportlets"
+              name="colophon" type="portlets.Classic">
+    <property name="template">colophon</property>
+    <property name="macro" />
+  </assignment>
+</portlets>
