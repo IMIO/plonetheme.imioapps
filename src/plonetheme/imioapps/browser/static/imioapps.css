@@ -487,10 +487,12 @@ input#download-elements-annexes-batch-action-but,
     display: table-column;
 }
 
-.apButtonAction_update_categorized_elements,
+.apButtonAction_update_categorized_elements {
+    background-image: url('../++resource++collective.eeafaceted.z3ctable/refresh.gif');
+}
+
 .apButtonAction_update_and_sort_categorized_elements {
-    background-image: url('../@@iconresolver/arrow-repeat');
-    background-size: 16px;
+    background-image: url('../++resource++collective.eeafaceted.z3ctable/refresh.gif');
 }
 
 div#batch-actions input#export-pdf-batch-action-but.batch-action-icon-but {

@@ -32,9 +32,10 @@ class TestImioappsCss(StaticTestCase):
         self.assertIn(
             "background-image: url('../@@iconresolver/exclamation-lg');", css
         )
+        # buttons of PloneMeeting actions (markup not checked) keep the z3ctable image
         self.assertIn(
-            ".apButtonAction_update_categorized_elements, .apButtonAction_update_and_sort_categorized_elements "
-            "{ background-image: url('../@@iconresolver/arrow-repeat');",
+            ".apButtonAction_update_categorized_elements { "
+            "background-image: url('../++resource++collective.eeafaceted.z3ctable/refresh.gif'); }",
             css,
         )
         names = re.findall(r"@@iconresolver/([\w/-]+)", css)
