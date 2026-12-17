@@ -29,9 +29,7 @@ class TestImioappsCss(StaticTestCase):
     def test_imioapps_css(self):
         css = self.css("imioapps.css")
         # icons of the icon resolver at the portal root (the bundle is served at portal_url/++plone++...)
-        self.assertIn(
-            "background-image: url('../@@iconresolver/exclamation-lg');", css
-        )
+        self.assertIn("background-image: url('../@@iconresolver/exclamation-lg');", css)
         # buttons of PloneMeeting actions (markup not checked) keep the z3ctable image
         self.assertIn(
             ".apButtonAction_update_categorized_elements { "
